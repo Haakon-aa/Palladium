@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palladium - Revolutionizing Asset Management & Investment Networks</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 20, 25, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 1rem 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #3b82f6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover {
+            color: #3b82f6;
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .cta-nav {
+            background: linear-gradient(45deg, #3b82f6, #06b6d4);
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .cta-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f1419 0%, #1a2332 50%, #0f1419 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 70%, rgba(6, 182, 212, 0.1) 0%, transparent 50%);
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            color: #94a3b8;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #3b82f6, #06b6d4);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(59, 130, 246, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #3b82f6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .dashboard-preview {
+            background: rgba(15, 20, 25, 0.8);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(20px);
+            transform: perspective(1000px) rotateY(-15deg) rotateX(5deg);
+            transition: all 0.3s ease;
+        }
+
+        .dashboard-preview:hover {
+            transform: perspective(1000px) rotateY(-10deg) rotateX(2deg) scale(1.02);
+        }
+
+        .preview-header {
+            background: rgba(59, 130, 246, 0.1);
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .preview-content {
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .preview-row {
+            background: rgba(30, 41, 59, 0.6);
+            padding: 0.75rem;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 6rem 0;
+            background: linear-gradient(180deg, #0f1419 0%, #1a2332 100%);
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: rgba(15, 20, 25, 0.6);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 20px;
+            padding: 2.5rem;
+            backdrop-filter: blur(20px);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(59, 130, 246, 0.4);
+            box-shadow: 0 25px 50px rgba(59, 130, 246, 0.1);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #3b82f6, #06b6d4);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 1rem;
+        }
+
+        .feature-description {
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        /* Target Audience Section */
+        .audience {
+            padding: 6rem 0;
+            background: linear-gradient(180deg, #1a2332 0%, #0f1419 100%);
+        }
+
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .audience-card {
+            background: rgba(15, 20, 25, 0.6);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .audience-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(59, 130, 246, 0.4);
+        }
+
+        .audience-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .audience-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #3b82f6;
+            margin-bottom: 1rem;
+        }
+
+        .audience-description {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Premium Services */
+        .premium {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #0f1419 0%, #1a2332 50%, #0f1419 100%);
+        }
+
+        .premium-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .premium-text h2 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, #f59e0b, #ef4444);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .premium-text p {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .premium-events {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .event-card {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .event-card:hover {
+            background: rgba(245, 158, 11, 0.2);
+            transform: scale(1.05);
+        }
+
+        .event-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .event-name {
+            color: #f59e0b;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 4rem 0;
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stats-item {
+            padding: 1.5rem;
+        }
+
+        .stats-number {
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #3b82f6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .stats-label {
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-white {
+            background: white;
+            color: #3b82f6;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background: #0f1419;
+            padding: 3rem 0 1rem;
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #3b82f6;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #94a3b8;
+            text-decoration: none;
+            line-height: 1.6;
+        }
+
+        .footer-section a:hover {
+            color: #3b82f6;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(59, 130, 246, 0.1);
+            color: #64748b;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .premium-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #cbd5e1;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(15, 20, 25, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 2rem;
+                transform: translateY(-100vh);
+                transition: all 0.3s ease;
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Palladium</div>
+            <ul class="nav-links">
+                <li><a href="#features">Platform</a></li>
+                <li><a href="#audience">Solutions</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#premium">Premium</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <a href="#" class="cta-nav">Start Free Trial</a>
+                <a href="#" class="btn-secondary" style="padding: 0.75rem 2rem; border-radius: 50px; text-decoration: none; font-weight: 600; transition: all 0.3s ease;">Log In</a>
+            </div>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Revolutionizing Asset Management & Investment Networks</h1>
+                <p>The world's most advanced platform connecting Family Offices, Investment Banks, Private Equity, and Institutional Investors. Streamline deal flow, enhance due diligence, and access exclusive networking opportunities.</p>
+                
+                <div class="hero-cta">
+                    <a href="#" class="btn-primary">Start Free Trial</a>
+                    <a href="#" class="btn-secondary" style="padding: 1rem 2.5rem; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 1.1rem;">Watch Demo</a>
+                </div>
+                
+                <!-- Early Access Section -->
+                <div style="background: rgba(34, 197, 94, 0.15); border: 2px solid rgba(34, 197, 94, 0.4); border-radius: 16px; padding: 2rem; margin: 3rem 0; text-align: center;">
+                    <h3 style="color: #22c55e; font-size: 1.5rem; font-weight: bold; margin-bottom: 1rem;">
+                        🚀 Early Access - Limited Time
+                    </h3>
+                    <p style="color: #e2e8f0; font-size: 1rem; margin-bottom: 1.5rem; line-height: 1.6;">
+                        Sign up now to get lifelong discounts and access to exclusive networking events, concierge services, and premium features before the official launch.
+                    </p>
+                    
+                    <a href="#" style="
+                        background: linear-gradient(45deg, #22c55e, #16a34a);
+                        color: white;
+                        padding: 1rem 2rem;
+                        border-radius: 50px;
+                        text-decoration: none;
+                        font-weight: 700;
+                        font-size: 1.1rem;
+                        display: inline-block;
+                        transition: all 0.3s ease;
+                        box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+                        border: none;
+                    " onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 25px rgba(34, 197, 94, 0.4)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(34, 197, 94, 0.3)'">
+                        Sign Up for Early Access
+                    </a>
+                    
+                    <p style="color: #94a3b8; font-size: 0.85rem; margin-top: 1rem;">
+                        No payment required • Join first 1,000 users • Exclusive benefits
+                    </p>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">60K+</div>
+                        <div class="stat-label">Global Entities</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">100K+</div>
+                        <div class="stat-label">People Profiles</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">$2.3T</div>
+                        <div class="stat-label">Assets Under Management</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">156</div>
+                        <div class="stat-label">Countries</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="dashboard-preview">
+                    <div class="preview-header">
+                        <div style="background: linear-gradient(45deg, #3b82f6, #06b6d4); width: 12px; height: 12px; border-radius: 50%;"></div>
+                        <div style="color: #3b82f6; font-weight: 600;">Investment Dashboard</div>
+                    </div>
+                    <div class="preview-content">
+                        <div class="preview-row">
+                            <span style="color: #cbd5e1;">Blackstone Group</span>
+                            <span style="color: #3b82f6; font-weight: 600;">$975B AUM</span>
+                        </div>
+                        <div class="preview-row">
+                            <span style="color: #cbd5e1;">Goldman Sachs AM</span>
+                            <span style="color: #3b82f6; font-weight: 600;">$2.1T AUM</span>
+                        </div>
+                        <div class="preview-row">
+                            <span style="color: #cbd5e1;">Norway SWF</span>
+                            <span style="color: #3b82f6; font-weight: 600;">$1.6T AUM</span>
+                        </div>
+                        <div class="preview-row">
+                            <span style="color: #cbd5e1;">Sequoia Capital</span>
+                            <span style="color: #22c55e; font-weight: 600;">Active Deal</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Complete Investment Ecosystem</h2>
+                <p class="section-subtitle">Everything you need to manage investments, connect with partners, and accelerate deal flow in one powerful platform</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🏢</div>
+                    <h3 class="feature-title">Global Entity Database</h3>
+                    <p class="feature-description">Access 20,000+ Family Offices, Investment Banks, PE/VC Funds, Hedge Funds, and Institutional Investors worldwide with detailed profiles and investment criteria.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3 class="feature-title">AI-Powered Deal Matching</h3>
+                    <p class="feature-description">Intelligent algorithms connect GPs with LPs based on investment thesis, sector focus, check size, and strategic preferences for optimal deal flow.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Advanced Analytics & Risk</h3>
+                    <p class="feature-description">Real-time portfolio analytics, stress testing, ESG scoring, and comprehensive risk management tools powered by institutional-grade data.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3 class="feature-title">Streamlined Due Diligence</h3>
+                    <p class="feature-description">Automated DD workflows, document management, compliance tracking, and collaborative tools that reduce deal cycle time by 40%.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔗</div>
+                    <h3 class="feature-title">LinkedIn Network Integration</h3>
+                    <p class="feature-description">Seamlessly leverage your professional network to discover warm introductions and build relationships with key decision makers.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3 class="feature-title">CRM & Deal Pipeline</h3>
+                    <p class="feature-description">Comprehensive relationship management, deal tracking, and pipeline analytics designed specifically for investment professionals.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Target Audience Section -->
+    <section class="audience" id="audience">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Built for Investment Professionals</h2>
+                <p class="section-subtitle">Tailored solutions for every type of investment institution and individual investor</p>
+            </div>
+            
+            <div class="audience-grid">
+                <div class="audience-card">
+                    <div class="audience-icon">🏦</div>
+                    <h3 class="audience-title">Family Offices</h3>
+                    <p class="audience-description">Multi-family and single-family offices managing private wealth with direct investment capabilities</p>
+                </div>
+                
+                <div class="audience-card">
+                    <div class="audience-icon">🏛️</div>
+                    <h3 class="audience-title">Investment Banks</h3>
+                    <p class="audience-description">Bulge bracket and boutique banks managing client relationships and institutional sales</p>
+                </div>
+                
+                <div class="audience-card">
+                    <div class="audience-icon">💼</div>
+                    <h3 class="audience-title">Private Equity & VC</h3>
+                    <p class="audience-description">General partners seeking LP relationships and managing portfolio companies</p>
+                </div>
+                
+                <div class="audience-card">
+                    <div class="audience-icon">🏢</div>
+                    <h3 class="audience-title">Hedge Funds</h3>
+                    <p class="audience-description">Alternative investment managers and multi-strategy funds</p>
+                </div>
+                
+                <div class="audience-card">
+                    <div class="audience-icon">🤝</div>
+                    <h3 class="audience-title">Placement Agents</h3>
+                    <p class="audience-description">Third-party marketing firms connecting funds with institutional investors</p>
+                </div>
+                
+                <div class="audience-card">
+                    <div class="audience-icon">🌟</div>
+                    <h3 class="audience-title">Institutional Investors</h3>
+                    <p class="audience-description">Pension funds, sovereign wealth funds, endowments, and insurance companies</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Services -->
+    <section class="premium" id="premium">
+        <div class="section-container">
+            <div class="premium-content">
+                <div class="premium-text">
+                    <h2>Exclusive Concierge & Networking Services</h2>
+                    <p>Beyond software – we provide unparalleled access to the world's most exclusive events and experiences. Build relationships that matter through curated networking opportunities designed for ultra-high-net-worth individuals and institutional decision makers.</p>
+                    
+                    <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+                        <div style="color: #22c55e; font-weight: 600;">✓ Private Event Access</div>
+                        <div style="color: #22c55e; font-weight: 600;">✓ Concierge Services</div>
+                        <div style="color: #22c55e; font-weight: 600;">✓ VIP Hospitality</div>
+                    </div>
+                    
+                    <a href="#" class="btn-primary">Explore Premium Services</a>
+                </div>
+                
+                <div class="premium-events">
+                    <div class="event-card">
+                        <div class="event-icon">🏎️</div>
+                        <div class="event-name">Monaco Grand Prix</div>
+                    </div>
+                    <div class="event-card">
+                        <div class="event-icon">🎭</div>
+                        <div class="event-name">Met Gala</div>
+                    </div>
+                    <div class="event-card">
+                        <div class="event-icon">🎬</div>
+                        <div class="event-name">Cannes Film Festival</div>
+                    </div>
+                    <div class="event-card">
+                        <div class="event-icon">🥂</div>
+                        <div class="event-name">Private Networking</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="section-container">
+            <div class="stats-grid">
+                <div class="stats-item">
+                    <div class="stats-number">60K+</div>
+                    <div class="stats-label">Global Entities</div>
+                </div>
+                <div class="stats-item">
+                    <div class="stats-number">100K+</div>
+                    <div class="stats-label">People Profiles</div>
+                </div>
+                <div class="stats-item">
+                    <div class="stats-number">$2.3T</div>
+                    <div class="stats-label">Total AUM</div>
+                </div>
+                <div class="stats-item">
+                    <div class="stats-number">156</div>
+                    <div class="stats-label">Countries</div>
+                </div>
+                <div class="stats-item">
+                    <div class="stats-number">847</div>
+                    <div class="stats-label">Active Deals</div>
+                </div>
+            </div>
